@@ -30,6 +30,7 @@ void (*Unbind)(std::string Action);
 
 bool (*Down)(std::string Action);
 bool (*Pressed)(std::string Action);
+bool (*Any_Pressed)() = nullptr;
 bool (*Released)(std::string Action);
 float (*Axis)(std::string Action);
 
@@ -89,6 +90,7 @@ extern "C" void Init(std::string Name)
 
     Assign("Down", Down);
     Assign("Pressed", Pressed);
+    Assign("Any_Pressed", Any_Pressed);
     Assign("Released", Released);
     Assign("Axis", Axis);
 
@@ -254,6 +256,11 @@ extern "C" void Interpreter(Data_Source *Data)
         auto Value = Down(Action);
         Data->Return_Value(std::to_string(Value));
         if(Module_Debug) std::cout << Value << std::endl;
+    }
+    else if(Command == "Any_Pressed")
+    {
+        if(!Any_Pressed) throw std::runtime_error("Input plugin does not support Any_Pressed");
+        Data->Return_Value(Any_Pressed() ? "1" : "0");
     }
     else if(Command == "Pressed")
     {

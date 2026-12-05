@@ -42,3 +42,5 @@ globals are published; Focus is a getter. This input focus is separate from
 Validation: `Tests/SDL2_Input_Events.ps1` includes virtual-controller focus tests;
 `Tests/Input_Focus_Tests.ps1` checks the example's latched-state reset.
 
+
+Title-screen input without per-key bindings: [Any_Pressed](Docs/Any_Pressed.md).
